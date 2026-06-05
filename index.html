@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DOOM.JS — A Raycasting FPS</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <!-- Main render canvas -->
+    <canvas id="screen" width="640" height="400"></canvas>
+
+    <!-- HUD overlay -->
+    <div id="hud">
+      <div class="hud-cell" id="hud-ammo">
+        <div class="hud-num" id="ammo-val">50</div>
+        <div class="hud-label">AMMO</div>
+      </div>
+      <div class="hud-cell" id="hud-health">
+        <div class="hud-num" id="health-val">100<span class="pct">%</span></div>
+        <div class="hud-label">HEALTH</div>
+      </div>
+      <div class="hud-cell" id="hud-face">
+        <canvas id="face" width="64" height="64"></canvas>
+      </div>
+      <div class="hud-cell" id="hud-armor">
+        <div class="hud-num" id="armor-val">0<span class="pct">%</span></div>
+        <div class="hud-label">ARMOR</div>
+      </div>
+      <div class="hud-cell" id="hud-arms">
+        <div class="hud-label">ARMS</div>
+        <div class="arms-grid" id="arms-grid"></div>
+      </div>
+    </div>
+
+    <!-- Top status bar -->
+    <div id="topbar">
+      <span id="level-name">HANGAR — E1M1</span>
+      <span id="kills-stat">KILLS 0/0</span>
+      <span id="secrets-stat">SECRETS 0/0</span>
+      <span id="fps-stat">FPS 0</span>
+    </div>
+
+    <!-- Minimap -->
+    <canvas id="minimap" width="160" height="160"></canvas>
+
+    <!-- Messages -->
+    <div id="messages"></div>
+
+    <!-- Damage / pickup flash -->
+    <div id="flash"></div>
+
+    <!-- Crosshair -->
+    <div id="crosshair">+</div>
+
+    <!-- Title / menu screen -->
+    <div id="menu" class="overlay">
+      <h1 class="logo">DOOM<span>.JS</span></h1>
+      <p class="tagline">RIP AND TEAR THROUGH HELL'S LEGIONS</p>
+      <div class="menu-buttons">
+        <button class="mbtn" data-act="start">NEW GAME</button>
+        <button class="mbtn" data-act="help">HOW TO PLAY</button>
+        <div class="diff-row">
+          <span>SKILL:</span>
+          <button class="dbtn" data-diff="0">I'M TOO YOUNG</button>
+          <button class="dbtn active" data-diff="1">HURT ME PLENTY</button>
+          <button class="dbtn" data-diff="2">ULTRA-VIOLENCE</button>
+          <button class="dbtn" data-diff="3">NIGHTMARE!</button>
+        </div>
+      </div>
+      <div id="help-panel" class="hidden">
+        <h2>CONTROLS</h2>
+        <ul>
+          <li><b>W A S D</b> — Move / Strafe</li>
+          <li><b>Mouse</b> — Look (click canvas to lock)</li>
+          <li><b>← →</b> — Turn</li>
+          <li><b>Left Click / Ctrl</b> — Fire</li>
+          <li><b>1–5</b> — Select weapon</li>
+          <li><b>Space / E</b> — Open doors, use switches</li>
+          <li><b>Shift</b> — Run</li>
+          <li><b>Tab</b> — Toggle big map</li>
+          <li><b>M</b> — Mute, <b>P</b> — Pause</li>
+        </ul>
+        <button class="mbtn" data-act="back">BACK</button>
+      </div>
+    </div>
+
+    <!-- Pause screen -->
+    <div id="pause" class="overlay hidden">
+      <h1 class="logo small">PAUSED</h1>
+      <button class="mbtn" data-act="resume">RESUME</button>
+      <button class="mbtn" data-act="quit">QUIT TO MENU</button>
+    </div>
+
+    <!-- Death screen -->
+    <div id="death" class="overlay hidden">
+      <h1 class="logo small dead">YOU DIED</h1>
+      <p id="death-stats"></p>
+      <button class="mbtn" data-act="restart">TRY AGAIN</button>
+      <button class="mbtn" data-act="quit">QUIT TO MENU</button>
+    </div>
+
+    <!-- Level complete -->
+    <div id="intermission" class="overlay hidden">
+      <h1 class="logo small">LEVEL COMPLETE</h1>
+      <p id="inter-stats"></p>
+      <button class="mbtn" data-act="next">NEXT LEVEL</button>
+    </div>
+
+    <!-- Victory -->
+    <div id="victory" class="overlay hidden">
+      <h1 class="logo small win">VICTORY</h1>
+      <p>You have purged the demonic infestation.</p>
+      <p id="victory-stats"></p>
+      <button class="mbtn" data-act="quit">RETURN TO MENU</button>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/weapons.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
